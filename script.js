@@ -1,4 +1,10 @@
-const WHATSAPP_NUMBER = "9004678440";
+const WHATSAPP_NUMBERS = [
+  "919004678440",
+  "919082832327",
+  "918369395386"
+];
+const WHATSAPP_NUMBER = WHATSAPP_NUMBERS[0];
+
 const SHEET_CSV_URL =
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vRaQAH4k8_T0KhqN3-qHtDTWknCTUNTYWiePEia5ltkGJ49KJ0FJJL1ISXmhWB9Fkaunin-xdVUX6Ht/pub?gid=1686106508&single=true&output=csv";
 
@@ -7,14 +13,11 @@ const SIZES_6_10 = ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10"];
 const SIZES_5_10 = ["UK 5", "UK 6", "UK 7", "UK 8", "UK 9", "UK 10"];
 
 const fallbackProducts = [
-  // Boots (Boot1 - Boot5) -> Quban Heel, Leather Sole, UK 6-11
   { id: 1, name: "Quban Heel Boot 01", feature: "Leather Sole • Formal Boot", price: 2999, oldPrice: 3599, stockStatus: "Available", image: "images/Boot1.png", sizes: SIZES_6_11 },
   { id: 2, name: "Quban Heel Boot 02", feature: "Leather Sole • Formal Boot", price: 2999, oldPrice: 3599, stockStatus: "Available", image: "images/Boot2.png", sizes: SIZES_6_11 },
   { id: 3, name: "Quban Heel Boot 03", feature: "Leather Sole • Formal Boot", price: 3099, oldPrice: 3699, stockStatus: "Available", image: "images/Boot3.png", sizes: SIZES_6_11 },
   { id: 4, name: "Quban Heel Boot 04", feature: "Leather Sole • Formal Boot", price: 2999, oldPrice: 3599, stockStatus: "Available", image: "images/Boot4.png", sizes: SIZES_6_11 },
   { id: 5, name: "Quban Heel Boot 05", feature: "Leather Sole • Formal Boot", price: 3199, oldPrice: 3799, stockStatus: "Available", image: "images/Boot5.png", sizes: SIZES_6_11 },
-
-  // Chappal (Chappal1 - Chappal7) -> TPR Sole, UK 5-10
   { id: 6, name: "Chappal 01", feature: "TPR Sole • Daily Wear", price: 999, oldPrice: 1299, stockStatus: "Available", image: "images/Chappal1.png", sizes: SIZES_5_10 },
   { id: 7, name: "Chappal 02", feature: "TPR Sole • Daily Wear", price: 999, oldPrice: 1299, stockStatus: "Available", image: "images/Chappal2.png", sizes: SIZES_5_10 },
   { id: 8, name: "Chappal 03", feature: "TPR Sole • Daily Wear", price: 1099, oldPrice: 1399, stockStatus: "Available", image: "images/Chappal3.png", sizes: SIZES_5_10 },
@@ -22,18 +25,12 @@ const fallbackProducts = [
   { id: 10, name: "Chappal 05", feature: "TPR Sole • Daily Wear", price: 1099, oldPrice: 1399, stockStatus: "Available", image: "images/Chappal5.png", sizes: SIZES_5_10 },
   { id: 11, name: "Chappal 06", feature: "TPR Sole • Daily Wear", price: 999, oldPrice: 1299, stockStatus: "Available", image: "images/Chappal6.png", sizes: SIZES_5_10 },
   { id: 12, name: "Chappal 07", feature: "TPR Sole • Daily Wear", price: 999, oldPrice: 1299, stockStatus: "Available", image: "images/Chappal7.png", sizes: SIZES_5_10 },
-
-  // Chelsea (Chelsea1 - Chelsea3) -> Suede Chelsea, Leather Sole, UK 6-10
   { id: 13, name: "Suede Chelsea 01", feature: "Leather Sole • Suede Finish", price: 2799, oldPrice: 3399, stockStatus: "Available", image: "images/Chelsea1.png", sizes: SIZES_6_10 },
   { id: 14, name: "Suede Chelsea 02", feature: "Leather Sole • Suede Finish", price: 2799, oldPrice: 3399, stockStatus: "Available", image: "images/Chelsea2.png", sizes: SIZES_6_10 },
   { id: 15, name: "Suede Chelsea 03", feature: "Leather Sole • Suede Finish", price: 2899, oldPrice: 3499, stockStatus: "Available", image: "images/Chelsea3.png", sizes: SIZES_6_10 },
-
-  // Cuban Heel with Chain -> Italian Shape, UK 6-10
   { id: 16, name: "Cuban Heel with Chain 01", feature: "Italian Shape • Chain Detail", price: 3299, oldPrice: 3999, stockStatus: "Available", image: "images/Cubanhill1.png", fallbackImage: "images/Cubanhill 1.png", sizes: SIZES_6_10 },
   { id: 17, name: "Cuban Heel with Chain 02", feature: "Italian Shape • Chain Detail", price: 3399, oldPrice: 4099, stockStatus: "Available", image: "images/Cubanhill2.png", sizes: SIZES_6_10 },
   { id: 18, name: "Cuban Heel with Chain 03", feature: "Italian Shape • Chain Detail", price: 3399, oldPrice: 4099, stockStatus: "Available", image: "images/Cubanhill3.png", sizes: SIZES_6_10 },
-
-  // Loafers (Loafer1 - Loafer3) -> Penny Loafers, Party Wear, Leather Sole, UK 6-10
   { id: 19, name: "Penny Loafers 01", feature: "Party Wear • Leather Sole", price: 2599, oldPrice: 3199, stockStatus: "Available", image: "images/Loafer1.png", sizes: SIZES_6_10 },
   { id: 20, name: "Penny Loafers 02", feature: "Party Wear • Leather Sole", price: 2599, oldPrice: 3199, stockStatus: "Available", image: "images/Loafer2.png", sizes: SIZES_6_10 },
   { id: 21, name: "Penny Loafers 03", feature: "Party Wear • Leather Sole", price: 2699, oldPrice: 3299, stockStatus: "Available", image: "images/Loafer3.png", sizes: SIZES_6_10 }
@@ -41,6 +38,8 @@ const fallbackProducts = [
 
 let products = [...fallbackProducts];
 let cart = JSON.parse(localStorage.getItem("bkc_red_cart")) || [];
+const BATCH_SIZE = 12;
+let featuredShown = BATCH_SIZE;
 
 function parseCSVLine(line) {
   const result = [];
@@ -99,11 +98,7 @@ function inferFeature(name) {
 }
 
 function productsFromCSV(csvText) {
-  const lines = csvText
-    .split(/\r?\n/)
-    .map(l => l.trim())
-    .filter(Boolean);
-
+  const lines = csvText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
   if (lines.length < 2) return [];
 
   const rows = lines.slice(1).map(parseCSVLine);
@@ -135,6 +130,19 @@ function productsFromCSV(csvText) {
   return parsed;
 }
 
+async function loadLocalJSONFallback() {
+  try {
+    const res = await fetch("./products.json", { cache: "no-store" });
+    if (!res.ok) return;
+    const jsonProducts = await res.json();
+    if (Array.isArray(jsonProducts) && jsonProducts.length > 0) {
+      products = jsonProducts;
+    }
+  } catch (err) {
+    console.warn("Using inline fallbackProducts:", err);
+  }
+}
+
 async function loadProductsFromSheet() {
   if (!SHEET_CSV_URL) return products;
   try {
@@ -147,7 +155,7 @@ async function loadProductsFromSheet() {
       products = sheetProducts;
     }
   } catch (err) {
-    console.warn("Using fallback products; sheet fetch failed:", err);
+    console.warn("Using local/fallback products; sheet fetch failed:", err);
   }
   return products;
 }
@@ -173,16 +181,17 @@ function renderProducts(containerId, list) {
         <img
           src="${p.image}"
           alt="${p.name}"
+          loading="lazy"
           ${p.fallbackImage ? `onerror="this.onerror=null;this.src='${p.fallbackImage}';"` : ""}
         />
         <div class="card-info">
           <h3>${p.name}</h3>
           <p class="feature-text">${p.feature}${isOutOfStock ? " • Out of Stock" : ""}</p>
-          <p class="price">₹${p.price.toLocaleString("en-IN")} <span class="old-price">₹${p.oldPrice.toLocaleString("en-IN")}</span></p>
+          <p class="price">₹${Number(p.price).toLocaleString("en-IN")} <span class="old-price">₹${Number(p.oldPrice).toLocaleString("en-IN")}</span></p>
           <div class="size-row">
             <label for="size-${containerId}-${p.id}">Size:</label>
             <select id="size-${containerId}-${p.id}" class="size-select" ${isOutOfStock ? "disabled" : ""}>
-              ${p.sizes.map(s => `<option value="${s}">${s}</option>`).join("")}
+              ${(p.sizes || SIZES_6_10).map(s => `<option value="${s}">${s}</option>`).join("")}
             </select>
           </div>
           <button
@@ -195,6 +204,17 @@ function renderProducts(containerId, list) {
       </div>
     `;
   }).join("");
+}
+
+function renderFeaturedBatch() {
+  const container = document.getElementById("featured-grid");
+  const btn = document.getElementById("load-more-featured");
+  if (!container) return;
+
+  renderProducts("featured-grid", products.slice(0, featuredShown));
+  if (btn) {
+    btn.style.display = featuredShown < products.length ? "inline-block" : "none";
+  }
 }
 
 function addToCart(productId, containerId) {
@@ -321,13 +341,22 @@ window.addEventListener("pageshow", () => {
 });
 
 document.addEventListener("DOMContentLoaded", async () => {
-  renderProducts("featured-grid", products.slice(0, 8));
+  const loadMoreBtn = document.getElementById("load-more-featured");
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener("click", () => {
+      featuredShown += BATCH_SIZE;
+      renderFeaturedBatch();
+    });
+  }
+
+  renderFeaturedBatch();
   renderProducts("catalog-grid", products);
   updateCartUI();
   initSearch();
   initPageTransitions();
 
+  await loadLocalJSONFallback();
   await loadProductsFromSheet();
-  renderProducts("featured-grid", products.slice(0, 8));
+  renderFeaturedBatch();
   renderProducts("catalog-grid", products);
 });
