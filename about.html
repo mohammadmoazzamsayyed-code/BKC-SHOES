@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | BKC SHOES.</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <a href="index.html" class="brand-link">
+        <img src="images/logo.png" alt="BKC Shoes Logo" class="brand-logo" />
+        <span>BKC <span>SHOES.</span></span>
+      </a>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="collection.html">Collection</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="btn-nav" onclick="toggleCart(true)">Cart (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <section class="page-section">
+    <div class="about-box">
+      <span class="tag red-tag">ABOUT US</span>
+      <h2>BKC Shoes</h2>
+      <p class="subtitle">Crafted footwear from Sakinaka, Mumbai — built for daily comfort, party wear, and sharp silhouettes.</p>
+
+      <div class="features">
+        <div>
+          <h4>Leather & TPR Soles</h4>
+          <p>Leather soles on formal boots, loafers & chelsea; durable TPR soles on chappals.</p>
+        </div>
+        <div>
+          <h4>UK Size Ranges</h4>
+          <p>Boots UK 6–11, Chappal UK 5–10, Loafers & Chelsea UK 6–10.</p>
+        </div>
+        <div>
+          <h4>Direct WhatsApp Orders</h4>
+          <p>Instant cart summary straight to +91 90046 78440.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="cart-overlay" class="cart-overlay" onclick="toggleCart(false)"></div>
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="close-btn" onclick="toggleCart(false)">Close</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="customer-form">
+        <input id="cust-name" class="form-input" type="text" placeholder="Your Name" />
+        <input id="cust-phone" class="form-input" type="tel" placeholder="Phone Number" />
+        <input id="cust-address" class="form-input" type="text" placeholder="Delivery Address" />
+        <p id="form-error" class="form-error"></p>
+      </div>
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cart-total-price">₹0</span>
+      </div>
+      <button class="btn-card" onclick="checkoutWhatsApp()">Order via WhatsApp</button>
+    </div>
+  </aside>
+
+  <footer>
+    BKC Shoes • Sakinaka, Mumbai • WhatsApp: +91 90046 78440
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
